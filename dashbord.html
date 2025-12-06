@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Student Attendance</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Dashboard</h2>
+    <ul>
+      <li><a href="dashboard.html">Attendance</a></li>
+      <li><a href="#">Reports</a></li>
+      <li><a href="#">Settings</a></li>
+      <li><a href="index.html">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header>
+      <h1>Welcome, Student</h1>
+    </header>
+
+    <!-- Attendance Section -->
+    <section>
+      <h2>Attendance Table</h2>
+      <table id="attendanceTable">
+        <thead>
+          <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>101</td>
+            <td>Rahul</td>
+            <td id="date1"></td>
+            <td>
+              <select onchange="updateAttendance(this)">
+                <option value="">--Select--</option>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>102</td>
+            <td>Sakib</td>
+            <td id="date2"></td>
+            <td>
+              <select onchange="updateAttendance(this)">
+                <option value="">--Select--</option>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>103</td>
+            <td>Khushbu</td>
+            <td id="date3"></td>
+            <td>
+              <select onchange="updateAttendance(this)">
+                <option value="">--Select--</option>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button onclick="calculateAttendance()">Calculate Attendance %</button>
+      <p id="result"></p>
+
+      <!-- Report Chart -->
+      <canvas id="attendanceChart"></canvas>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

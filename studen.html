@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Information System</title>
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+    <div class="full-page">
+        <!-- Navigation Bar -->
+        <div class="navbar">
+            <div>
+                <a href="website.html">Student Information</a>
+            </div>
+            <nav>
+                <ul id="MenuItems">
+                    <li><button class="Homebtn" onclick="closeAll()">Home</button></li>
+                    <li><button class="Aboutbtn" onclick="closeAll()">About Us</button></li>
+                    <li><button class="Servicesbtn" onclick="closeAll()">Services</button></li>
+                    <li><button class="Contactbtn" onclick="openContact()">Contact</button></li>
+                    <li><button class="loginbtn" onclick="openLogin()">Login</button></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Overlay -->
+        <div id="overlay" onclick="closeAll()"></div>
+
+        <!-- Login/Register Popup -->
+        <div id="login-form" class="popup-form">
+            <div class="form-box">
+                <button class="close-btn" onclick="closeAll()">✖</button>
+                <div class="button-box">
+                    <div id="btn"></div>
+                    <button type="button" class="toggle-btn" onclick="login()">Log In</button>
+                    <button type="button" class="toggle-btn" onclick="register()">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login" class="input-group-login">
+                    <input type="text" class="input-field" placeholder="Email Id" required>
+                    <input type="password" class="input-field" placeholder="Enter Password" required>
+                    <input type="checkbox" class="check-box"><span>Remember Password</span>
+                    <button type="submit" class="submit-btn">Log In</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register" class="input-group-register">
+                    <input type="text" class="input-field" placeholder="First Name" required>
+                    <input type="text" class="input-field" placeholder="Last Name" required>
+                    <input type="email" class="input-field" placeholder="Email Id" required>
+                    <input type="password" class="input-field" placeholder="Enter Password" required>
+                    <input type="password" class="input-field" placeholder="Confirm Password" required>
+                    <input type="checkbox" class="check-box"><span>I agree to the terms and conditions</span>
+                    <button type="submit" class="submit-btn">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Contact Popup -->
+        <div id="contact-form" class="popup-form">
+            <div class="form-box">
+                <button class="close-btn" onclick="closeAll()">✖</button>
+                <h2>Contact Us</h2>
+                <form id="contact">
+                    <input type="text" class="input-field" placeholder="Your Name" required>
+                    <input type="email" class="input-field" placeholder="Your Email" required>
+                    <textarea class="input-field" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
